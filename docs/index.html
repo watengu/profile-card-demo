@@ -4,42 +4,50 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>プロフィールカード（デモ）｜書かなくていい。貼るだけで、見つけてもらえる。</title>
-<meta name="description" content="プロフィールカード（デモ）：文章ゼロ、URLだけの個人の宣伝ページ。職種を選んでURLを貼るだけで作れ、見られた数字が返ります。掲載者・数値はすべて架空のデモです。">
+<meta name="description" content="プロフィールカード（デモ）：文章ゼロ、URLだけの個人の宣伝ページ。写真を選んで、項目を選ぶだけで、渡せるカードができます。掲載者・数値はすべて架空のデモです。">
 <link rel="stylesheet" href="style.css">
 <style>
 .lp-fv{position:relative;margin:0 -16px}
-.lp-fv img{width:100%;height:440px;object-fit:cover;object-position:center 12%;display:block}
+.lp-fv img{width:100%;height:400px;object-fit:cover;object-position:center 12%;display:block}
 .lp-fv .shade{position:absolute;left:0;right:0;bottom:0;padding:56px 20px 18px;background:linear-gradient(transparent,rgba(18,14,12,.82));color:#fff}
 .lp-fv h1{font-size:27px;line-height:1.45;margin:0 0 8px}
 .lp-fv .fv-sub{font-size:13px;color:#eee7df;margin:0}
-.lp-cta2{text-align:center;margin:14px 0 4px}
-.lp-cta2 a{color:var(--accent);font-weight:700;font-size:15px}
-.sample-card{border:1px solid #e7ddd2;border-radius:14px;background:#fff;overflow:hidden}
-.sample-card .sc-photo{position:relative}
-.sample-card .sc-photo img{width:100%;height:210px;object-fit:cover;object-position:center 16%;display:block}
-.sample-card dl.kv{padding:6px 16px 12px}
-.foot-strip{display:flex;gap:10px;align-items:center;padding:12px 16px 16px;flex-wrap:wrap}
-.like-pill{border:2px solid var(--accent);color:var(--accent);border-radius:999px;padding:6px 16px;font-weight:700;font-size:14px;background:#fff}
-.upd-list{list-style:none;margin:0;padding:0}
-.upd-list li{padding:9px 2px;border-bottom:1px solid #eee4d9;font-size:14px}
-.mood-line{font-size:20px;font-weight:700;margin:26px 0 6px}
-.sample-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hero-card{border:1px solid #e7ddd2;border-radius:16px;background:#fff;overflow:hidden;margin-top:16px;box-shadow:0 6px 24px rgba(60,40,20,.10)}
+.hero-card .hc-photo{position:relative}
+.hero-card .hc-photo img{width:100%;height:230px;object-fit:cover;object-position:center 16%;display:block}
+.hero-card .hc-body{padding:12px 16px 16px}
+.hero-card .hc-name{font-size:19px;font-weight:700}
+.hero-card .hc-meta{color:var(--sub);font-size:13px;margin-top:2px}
+.hero-card .hc-tags{margin-top:6px;font-size:13px}
+.hero-card .hc-stars{margin-top:6px;font-size:13px}
+.hero-card .hc-links{display:grid;gap:8px;margin-top:12px}
+.hero-card .hc-links span{display:block;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:14px;font-weight:700;color:var(--accent);text-align:center;background:#fff}
+.hero-cap{font-size:12px;color:var(--sub);text-align:center;margin-top:8px}
+.cta-big{display:block;text-align:center;background:var(--accent);color:#fff;font-weight:700;font-size:17px;border-radius:999px;padding:15px 20px;margin-top:16px;text-decoration:none}
+.cta-sub{text-align:center;font-size:13px;color:var(--sub);margin-top:8px}
+.step-list{display:grid;gap:12px}
+.step-card{display:flex;gap:12px;border:1px solid #e7ddd2;border-radius:14px;background:#fff;padding:12px;align-items:flex-start}
+.step-card img{width:84px;height:104px;object-fit:cover;object-position:center 16%;border-radius:10px;flex:none}
+.step-num{display:inline-block;background:var(--accent);color:#fff;font-weight:700;font-size:12px;border-radius:999px;padding:2px 10px}
+.step-card h3{margin:6px 0 4px;font-size:16px}
+.step-card p{margin:0;font-size:13px;color:var(--sub);line-height:1.6}
+.bene-list{display:grid;gap:12px}
+.bene-card{border:1px solid #e7ddd2;border-radius:14px;background:#fff;overflow:hidden}
+.bene-card img{width:100%;height:150px;object-fit:cover;object-position:center 20%;display:block}
+.bene-card .bn-body{padding:10px 14px 14px}
+.bene-card h3{margin:0 0 4px;font-size:16px}
+.bene-card p{margin:0;font-size:13px;color:var(--sub);line-height:1.6}
+.sample-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mini-card{border:1px solid #e7ddd2;border-radius:14px;background:#fff;overflow:hidden}
 .mini-card .mc-photo{position:relative}
-.mini-card .mc-photo img{width:100%;height:150px;object-fit:cover;object-position:center 16%;display:block}
+.mini-card .mc-photo img{width:100%;height:110px;object-fit:cover;object-position:center 16%;display:block}
 .mini-card .mc-body{padding:8px 12px 12px;font-size:13px}
 .mini-card .mc-name{font-weight:700;font-size:15px}
 .mini-card .mc-meta{color:var(--sub);font-size:12px;margin-top:2px}
-.mini-card .mc-tags{margin-top:4px}
-.mini-card .mc-foot{margin-top:8px;font-size:12px;color:var(--sub)}
 .mini-card a.mc-link{color:var(--accent);font-weight:700;font-size:13px}
-.cap-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.cap-chip{border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:11px;font-weight:700}
-.upper-note{font-size:11px;color:var(--sub);margin-top:6px}
-.sample-notice{border:1px dashed #cbb79f;border-radius:12px;padding:10px 14px;font-size:13px;background:#fffaf3;margin:18px 0 4px}
-
+.sample-notice{border:1px dashed #cbb79f;border-radius:12px;padding:10px 14px;font-size:13px;background:#fffaf3;margin:14px 0}
+body{padding-bottom:78px}
 </style>
-<style>body{padding-bottom:78px}</style>
 </head>
 <body>
 <div class="demo-banner">デモサイトです。掲載者・店舗・数値はすべて架空で、外部リンクはすべてダミーです。</div>
@@ -64,267 +72,87 @@
     </div>
   </div>
 
-
-  <a class="line-hero-btn" href="https://line.me/R/ti/p/@236bnlue" target="_blank" rel="noopener">
-    <span class="line-mark">LINE</span>
-    <span><span class="line-main">LINEで登録・相談する</span><br><span class="line-sub">カードの作り方・掲載の相談もこちら</span></span>
-  </a>
-  <p style="font-size:13px;color:var(--sub);text-align:center">登録や掲載の相談は、公式LINEがいちばん早くて確実です</p>
-
-  <div class="cta-row" style="margin-top:18px">
-    <a class="primary" href="create.html">カードを作る（無料）</a>
-  </div>
-  <p class="lp-cta2"><a href="#sample">→ 実物のサンプルを見る</a></p>
-
-  <div class="sample-notice">このページに並ぶカードは、すべて架空のサンプルです。写真はAI生成画像です（実在の人物ではありません）。</div>
-
-  <div class="lp-sec" id="sample">
-    <h2>見本カード（架空のサンプル）</h2>
-    <div class="sample-grid">
-      <div class="mini-card">
-        <div class="mc-photo"><img src="images/p2-a.jpg" alt="みゆの写真（AI生成）" data-name="みゆ" data-color="#7a9e7e" onerror="imgFallback(this)"><span class="ai-label" style="position:absolute;top:8px;left:8px;bottom:auto">AI生成</span></div>
-        <div class="mc-body">
-          <span class="mc-name">みゆ</span> <span style="color:var(--sub)">24歳</span>
-          <div class="mc-meta">セラピスト｜新宿</div>
-          <div class="mc-tags">リンパ／ヘッドスパ</div>
-          <div class="mc-meta">⭐⭐⭐⭐☆（本人のおすすめ度・自己申告）</div>
-          <div class="mc-foot">♥ 86・あしあと 1,730</div>
-          <p style="margin:8px 0 0"><a class="mc-link" href="card/2.html">公開ページを見る →</a></p>
-        </div>
-      </div>
-      <div class="mini-card">
-        <div class="mc-photo"><img src="images/p3-a.jpg" alt="さくらの写真（AI生成）" data-name="さくら" data-color="#5b7fa6" onerror="imgFallback(this)"><span class="ai-label" style="position:absolute;top:8px;left:8px;bottom:auto">AI生成</span></div>
-        <div class="mc-body">
-          <span class="mc-name">さくら</span> <span style="color:var(--sub)">28歳</span>
-          <div class="mc-meta">セラピスト｜六本木</div>
-          <div class="mc-tags">整体／ストレッチ／指圧</div>
-          <div class="mc-meta">⭐⭐⭐⭐⭐（本人のおすすめ度・自己申告）</div>
-          <div class="mc-foot">♥ 203・あしあと 3,120</div>
-          <p style="margin:8px 0 0"><a class="mc-link" href="card/3.html">公開ページを見る →</a></p>
-        </div>
-      </div>
-      <div class="mini-card">
-        <div class="mc-photo"><img src="images/p6-a.jpg" alt="ゆきの写真（AI生成）" data-name="ゆき" data-color="#4a7a8c" onerror="imgFallback(this)"><span class="ai-label" style="position:absolute;top:8px;left:8px;bottom:auto">AI生成</span></div>
-        <div class="mc-body">
-          <span class="mc-name">ゆき</span> <span style="color:var(--sub)">25歳</span>
-          <div class="mc-meta">セラピスト｜恵比寿</div>
-          <div class="mc-tags">オイル／夜型／フェイシャル</div>
-          <div class="mc-meta">⭐⭐⭐⭐⭐（本人のおすすめ度・自己申告）</div>
-          <div class="mc-foot">♥ 167・あしあと 2,210</div>
-          <p style="margin:8px 0 0"><a class="mc-link" href="card/6.html">公開ページを見る →</a></p>
-        </div>
-      </div>
-      <div class="mini-card">
-        <div class="mc-photo"><img src="images/p14-a.jpg" alt="ほのかの写真（AI生成）" data-name="ほのか" data-color="#c08552" onerror="imgFallback(this)"><span class="ai-label" style="position:absolute;top:8px;left:8px;bottom:auto">AI生成</span></div>
-        <div class="mc-body">
-          <span class="mc-name">ほのか</span> <span style="color:var(--sub)">29歳</span>
-          <div class="mc-meta">セラピスト｜横浜</div>
-          <div class="mc-tags">アロマ／ゆったり</div>
-          <div class="mc-meta">⭐⭐⭐⭐☆（本人のおすすめ度・自己申告）</div>
-          <div class="mc-foot">♥ 21・あしあと 386</div>
-          <p style="margin:8px 0 0"><a class="mc-link" href="card/14.html">公開ページを見る →</a></p>
-        </div>
-      </div>
-      <div class="mini-card">
-        <div class="mc-photo"><img src="images/p15-a.jpg" alt="つむぎの写真（AI生成）" data-name="つむぎ" data-color="#5f8a6a" onerror="imgFallback(this)"><span class="ai-label" style="position:absolute;top:8px;left:8px;bottom:auto">AI生成</span></div>
-        <div class="mc-body">
-          <span class="mc-name">つむぎ</span> <span style="color:var(--sub)">26歳</span>
-          <div class="mc-meta">セラピスト｜吉祥寺</div>
-          <div class="mc-tags">ヘッドスパ／リンパ</div>
-          <div class="mc-meta">⭐⭐⭐⭐⭐（本人のおすすめ度・自己申告）</div>
-          <div class="mc-foot">♥ 34・あしあと 512</div>
-          <p style="margin:8px 0 0"><a class="mc-link" href="card/15.html">公開ページを見る →</a></p>
-        </div>
-      </div>
-      <div class="mini-card">
-        <div class="mc-photo"><img src="images/p16-a.jpg" alt="れいの写真（AI生成）" data-name="れい" data-color="#46586e" onerror="imgFallback(this)"><span class="ai-label" style="position:absolute;top:8px;left:8px;bottom:auto">AI生成</span></div>
-        <div class="mc-body">
-          <span class="mc-name">れい</span> <span style="color:var(--sub)">31歳</span>
-          <div class="mc-meta">セラピスト｜大宮</div>
-          <div class="mc-tags">整体／ストレッチ</div>
-          <div class="mc-meta">⭐⭐⭐⭐☆（本人のおすすめ度・自己申告）</div>
-          <div class="mc-foot">♥ 13・あしあと 208</div>
-          <p style="margin:8px 0 0"><a class="mc-link" href="card/16.html">公開ページを見る →</a></p>
-        </div>
-      </div>
-    </div>
-    <p style="margin-top:10px;font-size:14px"><a href="cards.html" style="color:var(--accent)">カード一覧で全部見る →</a></p>
-  </div>
-
-  <div class="lp-sec" id="board-live">
-    <h2>掲示板では、こう載ります（実物の反映）</h2>
-    <p style="font-size:14px;color:var(--sub)">「おすすめURL掲示板」のリラクゼーション板に載る姿、そのままです。名前・写真・エリア・タグは掲示板と一致しています。押すと、このカードサイトの公開ページに飛びます。</p>
-    <main class="grid">
-    <div class="cell"><a class="p-card" href="card/1.html" data-id="1" data-job="セラピスト" data-joined="21" data-updated="40" data-hay="りお 銀座 アロマ オイル 深夜OK サロン・フィオーレ銀座（架空）">
-      <span class="ph"><img src="images/p1-a.jpg" alt="りおの写真（AI生成）" data-name="りお" data-color="#c96f4a" onerror="imgFallback(this)"><span class="ai-label">AI生成</span></span>
-      <span class="body">
-      <span class="name">りお <span class="age">26歳</span></span><br>
-      <span class="area">銀座</span> <span class="job">職種：セラピスト</span>
-      <span class="tags"><span>アロマ</span><span>オイル</span><span>深夜OK</span></span>
-      <span class="stars">⭐⭐⭐⭐⭐<span class="stars-note">本人のおすすめ度（掲載者自己申告）</span></span>
-      <span class="meta"><span>♥ 128</span><span class="upd-time">更新：40分前</span></span>
-      <span class="detail-link">プロフィールカードを見る（カードサイトへ）→</span>
-      </span></a></div>
-    <div class="cell"><a class="p-card" href="card/2.html" data-id="2" data-job="セラピスト" data-joined="3" data-updated="130" data-hay="みゆ 新宿 リンパ ヘッドスパ メゾンロゼ新宿（架空）">
-      <span class="ph"><img src="images/p2-a.jpg" alt="みゆの写真（AI生成）" data-name="みゆ" data-color="#7a9e7e" onerror="imgFallback(this)"><span class="new-badge">NEW</span><span class="ai-label">AI生成</span></span>
-      <span class="body">
-      <span class="name">みゆ <span class="age">24歳</span></span><br>
-      <span class="area">新宿</span> <span class="job">職種：セラピスト</span>
-      <span class="tags"><span>リンパ</span><span>ヘッドスパ</span></span>
-      <span class="stars">⭐⭐⭐⭐☆<span class="stars-note">本人のおすすめ度（掲載者自己申告）</span></span>
-      <span class="meta"><span>♥ 86</span><span class="upd-time">更新：2時間前</span></span>
-      <span class="detail-link">プロフィールカードを見る（カードサイトへ）→</span>
-      </span></a></div>
-    <div class="cell"><a class="p-card" href="card/3.html" data-id="3" data-job="セラピスト" data-joined="45" data-updated="300" data-hay="さくら 六本木 整体 ストレッチ 指圧 サロン・セレッソ六本木（架空）">
-      <span class="ph"><img src="images/p3-a.jpg" alt="さくらの写真（AI生成）" data-name="さくら" data-color="#5b7fa6" onerror="imgFallback(this)"><span class="ai-label">AI生成</span></span>
-      <span class="body">
-      <span class="name">さくら <span class="age">28歳</span></span><br>
-      <span class="area">六本木</span> <span class="job">職種：セラピスト</span>
-      <span class="tags"><span>整体</span><span>ストレッチ</span><span>指圧</span></span>
-      <span class="stars">⭐⭐⭐⭐⭐<span class="stars-note">本人のおすすめ度（掲載者自己申告）</span></span>
-      <span class="meta"><span>♥ 203</span><span class="upd-time">更新：5時間前</span></span>
-      <span class="detail-link">プロフィールカードを見る（カードサイトへ）→</span>
-      </span></a></div>
-    <div class="cell"><a class="p-card" href="card/4.html" data-id="4" data-job="セラピスト" data-joined="12" data-updated="1500" data-hay="あかり 池袋 アロマ ホットストーン メゾンクレール池袋（架空）">
-      <span class="ph"><img src="images/p4-a.jpg" alt="あかりの写真（AI生成）" data-name="あかり" data-color="#a65b8f" onerror="imgFallback(this)"><span class="ai-label">AI生成</span></span>
-      <span class="body">
-      <span class="name">あかり <span class="age">23歳</span></span><br>
-      <span class="area">池袋</span> <span class="job">職種：セラピスト</span>
-      <span class="tags"><span>アロマ</span><span>ホットストーン</span></span>
-      <span class="stars">⭐⭐⭐⭐☆<span class="stars-note">本人のおすすめ度（掲載者自己申告）</span></span>
-      <span class="meta"><span>♥ 57</span><span class="upd-time">更新：1日前</span></span>
-      <span class="detail-link">プロフィールカードを見る（カードサイトへ）→</span>
-      </span></a></div>
-    <div class="cell"><a class="p-card" href="card/5.html" data-id="5" data-job="セラピスト" data-joined="60" data-updated="2900" data-hay="かえで 渋谷 リフレクソロジー 読書好き ミルフィーユ渋谷（架空）">
-      <span class="ph"><img src="images/p5-a.jpg" alt="かえでの写真（AI生成）" data-name="かえで" data-color="#8f6a3d" onerror="imgFallback(this)"><span class="ai-label">AI生成</span></span>
-      <span class="body">
-      <span class="name">かえで <span class="age">27歳</span></span><br>
-      <span class="area">渋谷</span> <span class="job">職種：セラピスト</span>
-      <span class="tags"><span>リフレクソロジー</span><span>読書好き</span></span>
-      <span class="stars">⭐⭐⭐☆☆<span class="stars-note">本人のおすすめ度（掲載者自己申告）</span></span>
-      <span class="meta"><span>♥ 41</span><span class="upd-time">更新：2日前</span></span>
-      <span class="detail-link">プロフィールカードを見る（カードサイトへ）→</span>
-      </span></a></div>
-    <div class="cell"><a class="p-card" href="card/6.html" data-id="6" data-job="セラピスト" data-joined="7" data-updated="75" data-hay="ゆき 恵比寿 オイル 夜型 フェイシャル サロン・ルーチェ恵比寿（架空）">
-      <span class="ph"><img src="images/p6-a.jpg" alt="ゆきの写真（AI生成）" data-name="ゆき" data-color="#4a7a8c" onerror="imgFallback(this)"><span class="new-badge">NEW</span><span class="ai-label">AI生成</span></span>
-      <span class="body">
-      <span class="name">ゆき <span class="age">25歳</span></span><br>
-      <span class="area">恵比寿</span> <span class="job">職種：セラピスト</span>
-      <span class="tags"><span>オイル</span><span>夜型</span><span>フェイシャル</span></span>
-      <span class="stars">⭐⭐⭐⭐⭐<span class="stars-note">本人のおすすめ度（掲載者自己申告）</span></span>
-      <span class="meta"><span>♥ 167</span><span class="upd-time">更新：1時間前</span></span>
-      <span class="detail-link">プロフィールカードを見る（カードサイトへ）→</span>
-      </span></a></div>
-    <div class="cell"><a class="p-card" href="card/14.html" data-id="14" data-job="セラピスト" data-joined="9" data-updated="320" data-hay="ほのか 横浜 アロマ ゆったり サロン・ルミエール横浜（架空）">
-      <span class="ph"><img src="images/p14-a.jpg" alt="ほのかの写真（AI生成）" data-name="ほのか" data-color="#c08552" onerror="imgFallback(this)"><span class="ai-label">AI生成</span></span>
-      <span class="body">
-      <span class="name">ほのか <span class="age">29歳</span></span><br>
-      <span class="area">横浜</span> <span class="job">職種：セラピスト</span>
-      <span class="tags"><span>アロマ</span><span>ゆったり</span></span>
-      <span class="stars">⭐⭐⭐⭐☆<span class="stars-note">本人のおすすめ度（掲載者自己申告）</span></span>
-      <span class="meta"><span>♥ 21</span><span class="upd-time">更新：5時間前</span></span>
-      <span class="detail-link">プロフィールカードを見る（カードサイトへ）→</span>
-      </span></a></div>
-    <div class="cell"><a class="p-card" href="card/15.html" data-id="15" data-job="セラピスト" data-joined="16" data-updated="95" data-hay="つむぎ 吉祥寺 ヘッドスパ リンパ メゾンつむぎ吉祥寺（架空）">
-      <span class="ph"><img src="images/p15-a.jpg" alt="つむぎの写真（AI生成）" data-name="つむぎ" data-color="#5f8a6a" onerror="imgFallback(this)"><span class="ai-label">AI生成</span></span>
-      <span class="body">
-      <span class="name">つむぎ <span class="age">26歳</span></span><br>
-      <span class="area">吉祥寺</span> <span class="job">職種：セラピスト</span>
-      <span class="tags"><span>ヘッドスパ</span><span>リンパ</span></span>
-      <span class="stars">⭐⭐⭐⭐⭐<span class="stars-note">本人のおすすめ度（掲載者自己申告）</span></span>
-      <span class="meta"><span>♥ 34</span><span class="upd-time">更新：1時間前</span></span>
-      <span class="detail-link">プロフィールカードを見る（カードサイトへ）→</span>
-      </span></a></div>
-    <div class="cell"><a class="p-card" href="card/16.html" data-id="16" data-job="セラピスト" data-joined="4" data-updated="1500" data-hay="れい 大宮 整体 ストレッチ サロン・レイ大宮（架空）">
-      <span class="ph"><img src="images/p16-a.jpg" alt="れいの写真（AI生成）" data-name="れい" data-color="#46586e" onerror="imgFallback(this)"><span class="new-badge">NEW</span><span class="ai-label">AI生成</span></span>
-      <span class="body">
-      <span class="name">れい <span class="age">31歳</span></span><br>
-      <span class="area">大宮</span> <span class="job">職種：セラピスト</span>
-      <span class="tags"><span>整体</span><span>ストレッチ</span></span>
-      <span class="stars">⭐⭐⭐⭐☆<span class="stars-note">本人のおすすめ度（掲載者自己申告）</span></span>
-      <span class="meta"><span>♥ 13</span><span class="upd-time">更新：1日前</span></span>
-      <span class="detail-link">プロフィールカードを見る（カードサイトへ）→</span>
-      </span></a></div>
-    <div class="cell"><a class="p-card" href="card/17.html" data-id="17" data-job="セラピスト" data-joined="2" data-updated="45" data-hay="しずく 千葉 フェイシャル アロマ サロン・しずく千葉（架空）">
-      <span class="ph"><img src="images/p17-a.jpg" alt="しずくの写真（AI生成）" data-name="しずく" data-color="#7fb0b5" onerror="imgFallback(this)"><span class="new-badge">NEW</span><span class="ai-label">AI生成</span></span>
-      <span class="body">
-      <span class="name">しずく <span class="age">24歳</span></span><br>
-      <span class="area">千葉</span> <span class="job">職種：セラピスト</span>
-      <span class="tags"><span>フェイシャル</span><span>アロマ</span></span>
-      <span class="stars">⭐⭐⭐☆☆<span class="stars-note">本人のおすすめ度（掲載者自己申告）</span></span>
-      <span class="meta"><span>♥ 8</span><span class="upd-time">更新：45分前</span></span>
-      <span class="detail-link">プロフィールカードを見る（カードサイトへ）→</span>
-      </span></a></div>
-    </main>
-    <div class="cta-row">
-      <a href="https://watengu.github.io/promo-board-demo/board-relaxation.html">掲示板の実物を見る →</a>
+  <div class="hero-card">
+    <div class="hc-photo"><img src="images/p1-a.jpg" alt="りおの写真（AI生成）" data-name="りお" data-color="#c96f4a" onerror="imgFallback(this)"><span class="ai-label" style="position:absolute;top:8px;left:8px;bottom:auto">AI生成</span></div>
+    <div class="hc-body">
+      <span class="hc-name">りお</span> <span style="color:var(--sub)">26歳</span>
+      <div class="hc-meta">セラピスト｜銀座</div>
+      <div class="hc-tags">アロマ／オイル／深夜OK</div>
+      <div class="hc-stars">⭐⭐⭐⭐⭐ <span style="font-size:11px;color:var(--sub)">本人のおすすめ度（自己申告）</span></div>
+      <div class="hc-meta">♥ 128・あしあと 2,480</div>
+      <div class="hc-links"><span>公式プロフィールを見る</span><span>写メ日記を見る</span><span>SNSを見る</span></div>
     </div>
   </div>
+  <p class="hero-cap">これが、完成したカードの実物です（架空のサンプル）。あなたの写真と項目で、同じ形ができます。</p>
 
-  <div class="lp-sec" id="upper">
-    <h2>上位プランの設計例（準備中）</h2>
-    <p style="font-size:14px;color:var(--sub)">通常のカードに、できることの印が付いた形です。ここにあるのは設計例で、会員ページなどの機能は準備中です。</p>
-    <div class="sample-grid">
-      <div class="mini-card">
-        <div class="mc-photo"><img src="images/p4-a.jpg" alt="あかりの写真（AI生成）" data-name="あかり" data-color="#a65b8f" onerror="imgFallback(this)"><span class="ai-label" style="position:absolute;top:8px;left:8px;bottom:auto">AI生成</span></div>
-        <div class="mc-body">
-          <span class="mc-name">あかり</span> <span style="color:var(--sub)">23歳</span>
-          <div class="mc-meta">セラピスト｜池袋</div>
-          <div class="mc-tags">アロマ／ホットストーン</div>
-          <div class="mc-meta">⭐⭐⭐⭐☆（本人のおすすめ度・自己申告）</div>
-          <div class="mc-foot">♥ 57・あしあと 980</div>
-          <div class="cap-chips"><span class="cap-chip">単品コンテンツ対応</span></div>
-          <p class="upper-note">上位プランの設計例・準備中</p>
-          <p style="margin:8px 0 0"><a class="mc-link" href="card/4.html">公開ページを見る →</a></p>
-        </div>
+  <a class="cta-big" href="create.html">カードを作る（無料）</a>
+  <p class="cta-sub"><a href="#steps" style="color:var(--accent);font-weight:700">作り方を見る（3ステップ）</a>　／　登録・相談は<a href="https://line.me/R/ti/p/@236bnlue" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">公式LINE</a>でもできます</p>
+
+  <div class="lp-sec" id="steps">
+    <h2>作り方は、3ステップ</h2>
+    <div class="step-list">
+      <div class="step-card">
+        <img src="images/p3-a.jpg" alt="写真のイメージ（AI生成）" data-name="写" data-color="#5b7fa6" onerror="imgFallback(this)">
+        <div><span class="step-num">ステップ 1</span><h3>写真を選ぶ</h3><p>写真のURLを貼るだけです。写真そのものは、このサイトに預かりません。</p></div>
       </div>
-      <div class="mini-card">
-        <div class="mc-photo"><img src="images/p5-a.jpg" alt="かえでの写真（AI生成）" data-name="かえで" data-color="#8f6a3d" onerror="imgFallback(this)"><span class="ai-label" style="position:absolute;top:8px;left:8px;bottom:auto">AI生成</span></div>
-        <div class="mc-body">
-          <span class="mc-name">かえで</span> <span style="color:var(--sub)">27歳</span>
-          <div class="mc-meta">セラピスト｜渋谷</div>
-          <div class="mc-tags">リフレクソロジー／読書好き</div>
-          <div class="mc-meta">⭐⭐⭐☆☆（本人のおすすめ度・自己申告）</div>
-          <div class="mc-foot">♥ 41・あしあと 760</div>
-          <div class="cap-chips"><span class="cap-chip">会員ページ対応</span></div>
-          <p class="upper-note">上位プランの設計例・準備中</p>
-          <p style="margin:8px 0 0"><a class="mc-link" href="card/5.html">公開ページを見る →</a></p>
-        </div>
+      <div class="step-card">
+        <img src="images/p5-a.jpg" alt="項目のイメージ（AI生成）" data-name="項" data-color="#8f6a3d" onerror="imgFallback(this)">
+        <div><span class="step-num">ステップ 2</span><h3>項目を選ぶ</h3><p>職種・エリア・タグ・リンク先は、全部が選択式です。文章の入力欄はありません。</p></div>
       </div>
-      <div class="mini-card">
-        <div class="mc-photo"><img src="images/p17-a.jpg" alt="しずくの写真（AI生成）" data-name="しずく" data-color="#7fb0b5" onerror="imgFallback(this)"><span class="ai-label" style="position:absolute;top:8px;left:8px;bottom:auto">AI生成</span></div>
-        <div class="mc-body">
-          <span class="mc-name">しずく</span> <span style="color:var(--sub)">24歳</span>
-          <div class="mc-meta">セラピスト｜千葉</div>
-          <div class="mc-tags">フェイシャル／アロマ</div>
-          <div class="mc-meta">⭐⭐⭐☆☆（本人のおすすめ度・自己申告）</div>
-          <div class="mc-foot">♥ 8・あしあと 121</div>
-          <div class="cap-chips"><span class="cap-chip">会員ページ対応</span><span class="cap-chip">単品コンテンツ対応</span></div>
-          <p class="upper-note">上位プランの設計例・準備中</p>
-          <p style="margin:8px 0 0"><a class="mc-link" href="card/17.html">公開ページを見る →</a></p>
-        </div>
+      <div class="step-card">
+        <img src="images/p6-a.jpg" alt="渡すイメージ（AI生成）" data-name="渡" data-color="#4a7a8c" onerror="imgFallback(this)">
+        <div><span class="step-num">ステップ 3</span><h3>URLを渡す</h3><p>完成したカードのURLを、SNSやプロフィールに貼るだけ。そのまま宣伝の入口になります。</p></div>
+      </div>
+    </div>
+    <a class="cta-big" href="create.html">この流れで作る（無料）</a>
+  </div>
+
+  <div class="lp-sec">
+    <h2>このカードの、いいところ</h2>
+    <div class="bene-list">
+      <div class="bene-card">
+        <img src="images/p2-b.jpg" alt="セラピストのイメージ（AI生成）" data-name="書" data-color="#7a9e7e" onerror="imgFallback(this)">
+        <div class="bn-body"><h3>書かなくていい</h3><p>自己紹介の文章を考える必要はありません。選ぶことと、URLを貼ることで、宣伝ページができます。</p></div>
+      </div>
+      <div class="bene-card">
+        <img src="images/p15-b.jpg" alt="セラピストのイメージ（AI生成）" data-name="数" data-color="#5f8a6a" onerror="imgFallback(this)">
+        <div class="bn-body"><h3>数字が返る</h3><p>あしあと（見られた数）と♥、リンクが押された数が、ダッシュボードで見られます。宣伝が効いているか、数字で分かります。</p></div>
+      </div>
+      <div class="bene-card">
+        <img src="images/p17-b.jpg" alt="セラピストのイメージ（AI生成）" data-name="守" data-color="#7fb0b5" onerror="imgFallback(this)">
+        <div class="bn-body"><h3>荒らされにくい</h3><p>フリー文章の欄がないので、荒らされる場所がありません。通報があれば、すぐに仮で隠して運営が確認します。</p></div>
       </div>
     </div>
   </div>
 
   <div class="lp-sec">
-    <h2>最近の更新</h2>
-    <ul class="upd-list">
-      <li>本日 16:55　しずく（千葉・セラピスト）が更新</li>
-      <li>本日 15:40　つむぎ（吉祥寺・セラピスト）が更新</li>
-      <li>本日 14:50　りお（銀座・セラピスト）が更新</li>
-      <li>本日 14:15　ゆき（恵比寿・セラピスト）が更新</li>
-    </ul>
+    <h2>見本カード（架空のサンプル）</h2>
+    <div class="sample-notice">このページに並ぶカードは、すべて架空のサンプルです。写真はAI生成画像です（実在の人物ではありません）。</div>
+    <div class="sample-grid">
+      <div class="mini-card">
+        <div class="mc-photo"><img src="images/p2-a.jpg" alt="みゆの写真（AI生成）" data-name="みゆ" data-color="#7a9e7e" onerror="imgFallback(this)"><span class="ai-label" style="position:absolute;top:8px;left:8px;bottom:auto">AI生成</span></div>
+        <div class="mc-body"><span class="mc-name">みゆ</span> <span style="color:var(--sub)">24歳</span><div class="mc-meta">セラピスト｜新宿</div><p style="margin:6px 0 0"><a class="mc-link" href="card/2.html">公開ページを見る →</a></p></div>
+      </div>
+      <div class="mini-card">
+        <div class="mc-photo"><img src="images/p3-a.jpg" alt="さくらの写真（AI生成）" data-name="さくら" data-color="#5b7fa6" onerror="imgFallback(this)"><span class="ai-label" style="position:absolute;top:8px;left:8px;bottom:auto">AI生成</span></div>
+        <div class="mc-body"><span class="mc-name">さくら</span> <span style="color:var(--sub)">28歳</span><div class="mc-meta">セラピスト｜六本木</div><p style="margin:6px 0 0"><a class="mc-link" href="card/3.html">公開ページを見る →</a></p></div>
+      </div>
+      <div class="mini-card">
+        <div class="mc-photo"><img src="images/p6-a.jpg" alt="ゆきの写真（AI生成）" data-name="ゆき" data-color="#4a7a8c" onerror="imgFallback(this)"><span class="ai-label" style="position:absolute;top:8px;left:8px;bottom:auto">AI生成</span></div>
+        <div class="mc-body"><span class="mc-name">ゆき</span> <span style="color:var(--sub)">25歳</span><div class="mc-meta">セラピスト｜恵比寿</div><p style="margin:6px 0 0"><a class="mc-link" href="card/6.html">公開ページを見る →</a></p></div>
+      </div>
+      <div class="mini-card">
+        <div class="mc-photo"><img src="images/p14-a.jpg" alt="ほのかの写真（AI生成）" data-name="ほのか" data-color="#c08552" onerror="imgFallback(this)"><span class="ai-label" style="position:absolute;top:8px;left:8px;bottom:auto">AI生成</span></div>
+        <div class="mc-body"><span class="mc-name">ほのか</span> <span style="color:var(--sub)">29歳</span><div class="mc-meta">セラピスト｜横浜</div><p style="margin:6px 0 0"><a class="mc-link" href="card/14.html">公開ページを見る →</a></p></div>
+      </div>
+    </div>
+    <p style="margin-top:10px;font-size:14px"><a href="cards.html" style="color:var(--accent)">カード一覧で全部見る →</a></p>
   </div>
 
   <div class="lp-sec">
     <h2>登録・相談は、公式LINEで</h2>
     <div class="line-card">
       <p style="font-weight:700;margin:0 0 8px">公式LINEで、もっと便利に</p>
-      <div style="position:relative;border-radius:12px;overflow:hidden">
-        <img src="images/p2-a.jpg" alt="セラピストのイメージ（AI生成）" style="width:100%;height:180px;object-fit:cover;display:block" data-name="イメージ" data-color="#999" onerror="imgFallback(this)">
-        <span class="ai-label">AI生成</span>
-      </div>
       <ul class="line-checks" style="margin-top:10px">
         <li>登録の手順を、そのまま案内します</li>
         <li>作り方・直し方の相談ができます</li>
@@ -332,6 +160,7 @@
       </ul>
       <a class="line-add-btn" href="https://line.me/R/ti/p/@236bnlue" target="_blank" rel="noopener">友だち追加する</a>
     </div>
+    <a class="cta-big" href="create.html">カードを作る（無料）</a>
   </div>
 
   <footer class="site">
